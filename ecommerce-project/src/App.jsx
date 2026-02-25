@@ -6,7 +6,7 @@ import "./App.css";
 function App() {
   return (
     <Routes>
-      <Route pindex element={<HomePage />} />
+      <Route index element={<HomePage />} />
       <Route path="checkout" element={<CheckoutPage />} />
     </Routes>
   );
