@@ -1,17 +1,15 @@
-import { Routes, Route } from 'react-router'
-import { HomePage } from './Pages/HomePage'
-import './App.css'
+import { Routes, Route } from "react-router";
+import { HomePage } from "./Pages/HomePage";
+import { CheckoutPage } from "./Pages/CheckoutPage";
+import "./App.css";
 
 function App() {
-  
-
   return (
     <Routes>
-      <Route pindex element={ <HomePage /> } />
-      <Route path='checkout' element={ <div>Test Checkout Page</div> } />
+      <Route pindex element={<HomePage />} />
+      <Route path="checkout" element={<CheckoutPage />} />
     </Routes>
-    
   );
 }
 
-export default App
+export default App;
