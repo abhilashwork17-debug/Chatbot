@@ -1,8 +1,9 @@
-import "./header.css";
+import { Header } from "../components/header";
 import "./HomePage.css";
 export function HomePage() {
   return (
     <>
+      <Header />
       <title>ECommerce Project</title>
 
       <div className="header">
