@@ -5,29 +5,29 @@ import "./HomePage.css";
 
 export function HomePage() {
   const [products, setProducts] = useState([]);
-  const [ cart, setCart ] = useState();
-  useEffect(()=>{
-    axios.get("http://localhost:3000/api/products").then((response) => {
+  const [cart, setCart] = useState([]); 
+
+  useEffect(() => {
+    document.title = "ECommerce Project"; 
+
+    axios.get("/api/products").then((response) => {
       setProducts(response.data);
     });
 
-    axios.get('http://localhost:3000/api/cart-items')
-    .then((response)=>{
+    axios.get("/api/cart-items").then((response) => {
       setCart(response.data);
-      
-    })
+    });
   }, []);
 
   return (
     <>
-      <Header cart={cart}/>
-      <title>ECommerce Project</title>
+      <Header cart={cart} />
 
       <div className="header">
         <div className="left-section">
           <a href="/" className="header-link">
-            <img className="logo" src="images/logo-white.png" />
-            <img className="mobile-logo" src="images/mobile-logo-white.png" />
+            <img className="logo" src="/images/logo-white.png" />
+            <img className="mobile-logo" src="/images/mobile-logo-white.png" />
           </a>
         </div>
 
@@ -35,7 +35,7 @@ export function HomePage() {
           <input className="search-bar" type="text" placeholder="Search" />
 
           <button className="search-button">
-            <img className="search-icon" src="images/icons/search-icon.png" />
+            <img className="search-icon" src="/images/icons/search-icon.png" />
           </button>
         </div>
 
@@ -45,7 +45,7 @@ export function HomePage() {
           </a>
 
           <a className="cart-link header-link" href="/checkout">
-            <img className="cart-icon" src="images/icons/cart-icon.png" />
+            <img className="cart-icon" src="/images/icons/cart-icon.png" />
             <div className="cart-quantity">3</div>
             <div className="cart-text">Cart</div>
           </a>
@@ -68,7 +68,7 @@ export function HomePage() {
                 <div className="product-rating-container">
                   <img
                     className="product-rating-stars"
-                    src={`images/ratings/rating-${product.rating.stars * 10}.png`}
+                    src={`/images/ratings/rating-${product.rating.stars * 10}.png`}
                   />
                   <div className="product-rating-count link-primary">
                     {product.rating.count}
@@ -97,7 +97,7 @@ export function HomePage() {
                 <div className="product-spacer"></div>
 
                 <div className="added-to-cart">
-                  <img src="images/icons/checkmark.png" />
+                  <img src="/images/icons/checkmark.png" />
                   Added
                 </div>
 
